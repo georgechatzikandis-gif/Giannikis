@@ -202,7 +202,7 @@
   /* ---------- Scroll-driven: header, progress, parallax, step line ---------- */
   const header = $('.header'), bar = $('.progress'), stepLine = $('.steps__line span'), stepsWrap = $('.steps-wrap');
   const doParallax = !reduced && finePointer;
-  const heroImg = $('.hero__img'), heroContent = $('.hero__content');
+  const heroImg = $('.hero__video--desk'), heroContent = $('.hero__content');
   const pItems = doParallax ? $$('.parallax').map(el => ({ el, ref: el.parentElement, speed: +el.dataset.speed || 0, on: false })) : [];
   const visIO = new IntersectionObserver(entries => entries.forEach(e => {
     pItems.forEach(p => { if (p.ref === e.target) p.on = e.isIntersecting; });
@@ -275,6 +275,16 @@
     });
   }, { threshold: 0.2 });
   $$('video').forEach(v => vidIO.observe(v));
+  // Hero: one video for large screens, one for phones; swap on rotate/resize
+  const heroVids = $$('.hero__video');
+  const syncHero = () => heroVids.forEach(v => {
+    const shown = getComputedStyle(v).display !== 'none';
+    if (!shown) { v.pause(); return; }
+    if (v.preload === 'none') v.preload = 'auto';
+    if (!document.body.classList.contains('past-hero')) v.play().catch(() => {});
+  });
+  matchMedia('(orientation: portrait) and (max-width: 820px)').addEventListener('change', syncHero);
+  syncHero();
 
   /* ---------- Fine-pointer effects: cursor, tilt, magnetic ---------- */
   if (finePointer && !reduced) {

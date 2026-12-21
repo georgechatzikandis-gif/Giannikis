@@ -188,16 +188,12 @@ body.menu-open .burger span:nth-child(2) { top: 21px; transform: rotate(-45deg);
   padding: 110px var(--gutter) 130px; overflow: hidden;
 }
 .hero__bg { position: absolute; inset: 0; z-index: -1; }
-.hero__img, .hero__video { position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover; }
-.hero__img { animation: kenburns 24s ease-in-out infinite alternate; filter: grayscale(.25); }
-.hero__video { display: none; }
+.hero__video { position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover; background: #0b0b0c center / cover no-repeat; }
+.hero__video--desk { background-image: url(../assets/video/hero-desktop-poster.jpg); }
+.hero__video--mob { display: none; inset: 0; width: 100%; height: 100%; background-image: url(../assets/video/hero-mobile-poster.jpg); }
 @media (orientation: portrait) and (max-width: 820px) {
-  .hero__img { display: none; }
-  .hero__video { display: block; inset: 0; width: 100%; height: 100%; }
-}
-@keyframes kenburns {
-  0% { transform: scale(1) translate(0, 0); }
-  100% { transform: scale(1.12) translate(-2%, -3%); }
+  .hero__video--desk { display: none; }
+  .hero__video--mob { display: block; }
 }
 .hero__shade {
   position: absolute; inset: 0;
@@ -746,7 +742,7 @@ body.menu-open .chat { display: none; }
 .lightbox button:focus:not(:focus-visible) { outline: none; }
 
 /* ---------- Performance ---------- */
-body.past-hero .hero__img, body.past-hero .hero__grid, body.past-hero .accent,
+body.past-hero body.past-hero .hero__grid, body.past-hero .accent,
 body.past-hero .hero__shine, body.past-hero .hero__scroll i::after { animation-play-state: paused; }
 .parallax--bg { will-change: translate; }
 .marquee__track, .rvbar__track { will-change: transform; }
