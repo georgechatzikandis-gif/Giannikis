@@ -198,8 +198,8 @@ body.menu-open .burger span:nth-child(2) { top: 21px; transform: rotate(-45deg);
 .hero__shade {
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse at 50% 40%, rgba(11,11,12,.55) 0%, rgba(11,11,12,.88) 65%, var(--bg) 100%),
-    linear-gradient(180deg, rgba(11,11,12,.5), transparent 30%, transparent 70%, var(--bg));
+    radial-gradient(ellipse at 50% 40%, rgba(11,11,12,.32) 0%, rgba(11,11,12,.62) 65%, rgba(11,11,12,.85) 100%),
+    linear-gradient(180deg, rgba(11,11,12,.35), transparent 25%, transparent 78%, var(--bg));
 }
 .hero__grid {
   position: absolute; inset: -80px 0 0 -80px; opacity: .25; will-change: transform;
@@ -747,3 +747,6 @@ body.past-hero .hero__shine, body.past-hero .hero__scroll i::after { animation-p
 .parallax--bg { will-change: translate; }
 .marquee__track, .rvbar__track { will-change: transform; }
 @media (hover: none), (pointer: coarse) { .parallax--bg { will-change: auto; } }
+
+.hero__content { text-shadow: 0 2px 18px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.4); }
+.hero__content .btn { text-shadow: none; }
