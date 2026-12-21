@@ -104,6 +104,9 @@
     'space.p': 'Find us at 17 Eleftherias Avenue in Kremasti. Look for the black pylon with our logo — you can’t miss it.',
     'contact.eyebrow': 'Contact', 'contact.title': 'Let’s make something together.',
     'contact.addr': '17 Eleftherias Ave, Kremasti – Rhodes', 'contact.social': 'Follow us or send us a message:', 'chat.label': 'Message us',
+    'mf.title': 'Send us a message', 'mf.lead': 'Fill in your details and the app will open with your message ready to send.',
+    'mf.phone': 'Phone (optional)', 'mf.msg': 'What exactly do you need?', 'mf.other': 'Something else', 'mf.send': 'Continue in',
+    'mf.close': 'Close', 'mf.vbnote': 'The message is copied automatically — if it doesn’t appear in Viber, tap “Paste”.',
     'form.title': 'Request a quote', 'form.name': 'Full name', 'form.phone': 'Phone', 'form.type': 'What are you interested in?',
     'form.msg': 'Describe your project', 'form.send': 'Send by email', 'form.note': 'Your email app will open with the message ready to send.',
     'footer.loc': 'Kremasti, Rhodes', 'footer.top': 'Back to top ↑',
@@ -386,6 +389,69 @@
     location.href = `mailto:info@giannikis.eu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
   $$('#quote-form input, #quote-form textarea').forEach(el => el.addEventListener('input', () => el.closest('.field').classList.remove('is-error')));
+
+  /* ---------- Viber / WhatsApp → form → ready-made message ---------- */
+  const NUM = '306945845375';
+  const mf = $('#mform'), mfForm = $('.mform__box');
+  let mfApp = 'wa', mfLast = null;
+  const openMF = (app, from) => {
+    mfApp = app; mfLast = from;
+    mf.classList.toggle('is-vb', app === 'vb');
+    $$('.mform__app-name', mf).forEach(s => { s.textContent = app === 'vb' ? 'Viber' : 'WhatsApp'; });
+    mf.hidden = false;
+    document.documentElement.classList.add('mform-open');
+    setChat(false);
+    mfForm.scrollTop = 0;
+    if (finePointer) setTimeout(() => (mfForm.name.value ? mfForm.message : mfForm.name).focus({ preventScroll: true }), 60);
+  };
+  const closeMF = () => {
+    if (mf.hidden) return;
+    mf.hidden = true;
+    document.documentElement.classList.remove('mform-open');
+    if (mfLast) mfLast.focus({ preventScroll: true });
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="viber:"], a[href^="https://wa.me/"]');
+    if (!a) return;
+    e.preventDefault();
+    openMF(a.href.startsWith('viber:') ? 'vb' : 'wa', a);
+  });
+  $$('[data-close]', mf).forEach(b => b.addEventListener('click', closeMF));
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMF(); });
+  mfForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = mfForm;
+    let ok = true;
+    ['name', 'message'].forEach(n => {
+      const bad = !f[n].value.trim();
+      f[n].closest('.field').classList.toggle('is-error', bad);
+      if (bad) ok = false;
+    });
+    if (!ok) return;
+    const en = lang === 'en';
+    const lines = [
+      en ? 'Hello! I’m contacting you from your website.' : 'Γεια σας! Σας γράφω από την ιστοσελίδα σας.',
+      '',
+      (en ? 'Name: ' : 'Όνομα: ') + f.name.value.trim(),
+    ];
+    if (f.phone.value.trim()) lines.push((en ? 'Phone: ' : 'Τηλέφωνο: ') + f.phone.value.trim());
+    lines.push((en ? 'Interested in: ' : 'Ενδιαφέρομαι για: ') + f.type.value, '', f.message.value.trim());
+    const text = lines.join('\n');
+    try { localStorage.setItem('gk-contact', JSON.stringify({ n: f.name.value.trim(), p: f.phone.value.trim() })); } catch (err) {}
+    if (mfApp === 'wa') {
+      window.open(`https://wa.me/${NUM}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    } else {
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      location.href = `viber://chat?number=%2B${NUM}&draft=${encodeURIComponent(text)}`;
+    }
+    f.message.value = '';
+    closeMF();
+  });
+  $$('input, textarea', mfForm).forEach(el => el.addEventListener('input', () => el.closest('.field').classList.remove('is-error')));
+  try {
+    const saved = JSON.parse(localStorage.getItem('gk-contact') || 'null');
+    if (saved) { mfForm.name.value = saved.n || ''; mfForm.phone.value = saved.p || ''; }
+  } catch (err) {}
 
   /* ---------- Opening hours (live, in Rhodes time) ---------- */
   renderHours();
