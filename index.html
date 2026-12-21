@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body class="is-loading">
 
@@ -399,6 +399,7 @@
             <div class="msg-btns">
               <a href="viber://chat?number=%2B306945845375" class="msg-btn msg-btn--vb"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.8c5.3 0 8.4 2.3 8.4 7.6s-3.1 7.6-8.4 7.6c-.8 0-1.5 0-2.2-.1L6.9 21v-3.7C4.4 16.2 3.6 13.9 3.6 10.4c0-5.3 3.1-7.6 8.4-7.6z"/><path fill="currentColor" d="M9.6 7.4c.3-.3.7-.3.9 0l.8 1.2c.2.3.1.7-.1.9l-.4.4a4.8 4.8 0 002.3 2.3l.4-.4c.2-.2.6-.3.9-.1l1.2.8c.3.2.3.6 0 .9-.6.6-1.4.8-2.2.5a7 7 0 01-4.1-4.1c-.3-.8-.1-1.7.3-2.4z"/></svg><span>Viber</span></a>
               <a href="https://wa.me/306945845375" class="msg-btn msg-btn--wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.6 20.4l1.2-4.1A8.6 8.6 0 1112 20.6a8.5 8.5 0 01-4.2-1.1z"/><path fill="currentColor" d="M9.3 7.6c.3-.3.7-.3.9 0l.8 1.2c.2.3.1.7-.1.9l-.4.4a4.8 4.8 0 002.3 2.3l.4-.4c.2-.2.6-.3.9-.1l1.2.8c.3.2.3.6 0 .9-.6.6-1.4.8-2.2.5a7 7 0 01-4.1-4.1c-.3-.8-.1-1.7.3-2.4z"/></svg><span>WhatsApp</span></a>
+              <a href="tel:+302241083382" class="msg-btn msg-btn--tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span>22410 83382</span></a>
             </div>
           </div>
         </div>
@@ -508,10 +509,39 @@
     </div>
   </footer>
 
+  <!-- Message form → Viber / WhatsApp with the text ready -->
+  <div class="mform" id="mform" role="dialog" aria-modal="true" aria-labelledby="mform-title" hidden>
+    <div class="mform__backdrop" data-close></div>
+    <form class="form mform__box" novalidate>
+      <button type="button" class="mform__close" data-close data-i18n-aria="mf.close" aria-label="Κλείσιμο">×</button>
+      <p class="mform__app"><span class="mform__dot"></span><span class="mform__app-name">WhatsApp</span></p>
+      <h3 id="mform-title" data-i18n="mf.title">Στείλτε μας μήνυμα</h3>
+      <p class="mform__lead" data-i18n="mf.lead">Συμπληρώστε τα στοιχεία σας και θα ανοίξει η εφαρμογή με το μήνυμα έτοιμο προς αποστολή.</p>
+      <div class="field"><input id="m-name" name="name" required autocomplete="name" placeholder=" "><label for="m-name" data-i18n="form.name">Ονοματεπώνυμο</label></div>
+      <div class="field"><input id="m-phone" name="phone" type="tel" autocomplete="tel" placeholder=" "><label for="m-phone" data-i18n="mf.phone">Τηλέφωνο (προαιρετικό)</label></div>
+      <div class="field">
+        <select id="m-type" name="type">
+              <option data-i18n="s1.t">Επιγραφές Παντός Τύπου</option>
+              <option data-i18n="s2.t">Ψηφιακές Εκτυπώσεις</option>
+              <option data-i18n="s3.t">Γραφιστικός Σχεδιασμός</option>
+              <option data-i18n="s4.t">Τοποθέτηση – Συντήρηση Επιγραφών</option>
+              <option data-i18n="s5.t">Έντυπα</option>
+              <option data-i18n="s6.t">Αυτοκόλλητες Ετικέτες Παντός Τύπου</option>
+              <option data-i18n="mf.other">Κάτι άλλο</option>
+        </select>
+        <label for="m-type" class="is-static" data-i18n="form.type">Τι σας ενδιαφέρει;</label>
+      </div>
+      <div class="field"><textarea id="m-msg" name="message" rows="3" required placeholder=" "></textarea><label for="m-msg" data-i18n="mf.msg">Τι ακριβώς χρειάζεστε;</label></div>
+      <button class="btn btn--full mform__send" type="submit"><span data-i18n="mf.send">Συνέχεια στο</span><span class="mform__app-name">WhatsApp</span></button>
+      <p class="form__note mform__vbnote" data-i18n="mf.vbnote">Το μήνυμα αντιγράφεται αυτόματα — αν δεν εμφανιστεί στο Viber, πατήστε «Επικόλληση».</p>
+    </form>
+  </div>
+
   <!-- Floating chat (Viber / WhatsApp) -->
   <div class="chat">
     <div class="chat__menu" id="chat-menu">
       <a href="https://wa.me/306945845375" class="chat__item chat__item--wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.6 20.4l1.2-4.1A8.6 8.6 0 1112 20.6a8.5 8.5 0 01-4.2-1.1z"/><path fill="currentColor" d="M9.3 7.6c.3-.3.7-.3.9 0l.8 1.2c.2.3.1.7-.1.9l-.4.4a4.8 4.8 0 002.3 2.3l.4-.4c.2-.2.6-.3.9-.1l1.2.8c.3.2.3.6 0 .9-.6.6-1.4.8-2.2.5a7 7 0 01-4.1-4.1c-.3-.8-.1-1.7.3-2.4z"/></svg><span>WhatsApp</span></a>
+      <a href="tel:+302241083382" class="chat__item chat__item--tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span>22410 83382</span></a>
       <a href="viber://chat?number=%2B306945845375" class="chat__item chat__item--vb"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.8c5.3 0 8.4 2.3 8.4 7.6s-3.1 7.6-8.4 7.6c-.8 0-1.5 0-2.2-.1L6.9 21v-3.7C4.4 16.2 3.6 13.9 3.6 10.4c0-5.3 3.1-7.6 8.4-7.6z"/><path fill="currentColor" d="M9.6 7.4c.3-.3.7-.3.9 0l.8 1.2c.2.3.1.7-.1.9l-.4.4a4.8 4.8 0 002.3 2.3l.4-.4c.2-.2.6-.3.9-.1l1.2.8c.3.2.3.6 0 .9-.6.6-1.4.8-2.2.5a7 7 0 01-4.1-4.1c-.3-.8-.1-1.7.3-2.4z"/></svg><span>Viber</span></a>
     </div>
     <button class="chat__toggle" type="button" aria-expanded="false" aria-controls="chat-menu" data-i18n-aria="chat.label" aria-label="Στείλτε μας μήνυμα">
@@ -527,6 +557,6 @@
     <button class="lightbox__nav lightbox__next" type="button" data-i18n-aria="a.next" aria-label="Επόμενη">›</button>
   </div>
 
-  <script src="js/main.js?v=13"></script>
+  <script src="js/main.js?v=16"></script>
 </body>
 </html>
