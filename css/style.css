@@ -745,7 +745,7 @@ body.menu-open .chat { display: none; }
 .lightbox button:focus:not(:focus-visible) { outline: none; }
 
 /* ---------- Performance ---------- */
-body.past-hero body.past-hero .hero__grid, body.past-hero .accent,
+body.past-hero .hero__grid, body.past-hero .accent,
 body.past-hero .hero__shine, body.past-hero .hero__scroll i::after { animation-play-state: paused; }
 .parallax--bg { will-change: translate; }
 .marquee__track, .rvbar__track { will-change: transform; }
@@ -753,6 +753,12 @@ body.past-hero .hero__shine, body.past-hero .hero__scroll i::after { animation-p
 
 .hero__content { text-shadow: 0 2px 18px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.4); }
 .hero__content .btn { text-shadow: none; }
+/* Gold "να ξεχωρίζει." — brighter, with a glow; no text-shadow (it shows through clipped text) */
+.hero__title .accent {
+  text-shadow: none;
+  background-image: linear-gradient(90deg, #d9ad62 0%, #ffe7b8 25%, #f6cf85 50%, #ffe7b8 75%, #d9ad62 100%);
+  filter: drop-shadow(0 0 18px rgba(240,196,120,.45)) drop-shadow(0 2px 6px rgba(0,0,0,.6));
+}
 
 /* ---------- Message form modal (Viber / WhatsApp) ---------- */
 .mform { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 16px; }
